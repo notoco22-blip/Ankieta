@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Finansowa droga do przyszłości</title>
+ <style>
+    body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 20px auto;
+        padding: 20px;
+        background: url('wakacje.jpeg') no-repeat center center fixed;
+        background-size: cover
+    }
+
+    /* slajdy */
+    .slide {
+        display: none;
+        padding: 30px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .slide.active {
+        display: block;
+    }
+
+    /* tytuł */
+    h1 {
+        color: #0056b3;
+    }
+
+    /* przyciski – wszystkie identyczne */
+    .btn {
+        padding: 10px 15px;
+        margin: 5px;
+        border: 1px solid #ccc;
+        background: #f8f8f8;
+        color: #222;
+        cursor: pointer;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        outline: none;
+    }
+
+    /* podświetlenie na niebiesko PRZY NAJECHANIU kursorem */
+    .btn:hover,
+    .btn.btn-gray:hover {
+        border-color: #0056b3;
+        background: #0056b3;
+        color: white;
+        box-shadow: 0 1px 4px rgba(0, 86, 179, 0.3);
+    }
+
+    /* szary przycisk (np. "Wstecz") – szary domyślnie */
+    .btn.btn-gray {
+        background: #eee;
+        color: #333;
+        border-color: #ccc;
+    }
+
+    /* kalkulator */
+    .calculator {
+        margin-top: 20px;
+        padding: 15px;
+        background: #f0f7ff;
+        border: 1px solid #0056b3;
+        border-radius: 6px;
+    }
+
+    label {
+        display: block;
+        margin: 8px 0 4px;
+    }
+
+    /* kontakt */
+    .contact {
+        margin-top: 30px;
+        padding: 15px;
+        background: #f9f9f9;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+
+<!-- 1. WSPÓLNY WSTĘP – WYBÓR ŚCIEŻKI -->
+<div id="s0" class="slide active">
+    <h1>Planujesz przyszłość⁉️</h1>
+    <p>Na początek wybierz ścieżkę, która Cię najbardziej interesuje:</p>
+    <button class="btn" onclick="showSlide('slide1')">Bezpieczną emeryturę (Duo Benefit)</button>
+    <button class="btn btn-gray" onclick="showSlide('global1')">Zabezpieczenie na wypadek raka – Global Doctors</button>
+</div>
+
+<!-- ====================================================================== -->
+<!-- 2. ŚCIEŻKA A – DUO BENEFIT -->
+<!-- ====================================================================== -->
+
+<!-- SLIDE 1 -->
+<div id="slide1" class="slide">
+    <h1>Emerytura – czy Twoja będzie wystarczająca?</h1>
+    <p>Odpowiadaj intuicyjnie. Na końcu zobaczysz, jak wielu tak myślało i jak można samodzielnie oszacować lukę w emeryturze.</p>
+    <p><strong>Pytanie 1:</strong> Jak myślisz, czy Twoja przyszła emerytura wystarczy na utrzymanie obecnego stylu życia?</p>
+    <button class="btn" onclick="showSlide('slide2_yes')">Tak, myślę, że wystarczy</button>
+    <button class="btn btn-gray" onclick="showSlide('slide2_no')">Nie, obawiam się, że nie wystarczy</button>
+    <button class="btn btn-gray" onclick="showSlide('s0')">Wróć do wyboru</button>
+</div>
+
+<!-- SLIDE 2_TAK -->
+<div id="slide2_yes" class="slide">
+    <h1>Do tej grupy należy ok. ⅔ Polaków…</h1>
+    <p>Badania pokazują, że większość osób w Polsce zakłada, że emerytura im „zakryje rachunki”. Jednak wiele z tych osób później odkrywa, że w rzeczywistości dochód jest znacznie niższy niż się spodziewali.</p>
+    <p><strong>Procentowo:</strong> ok. 30% Polaków przyznaje, że brak wystarczających środków na emeryturę to jedno z ich największych zmartwień – a wśród osób w wieku 45–54 lat jest ich nawet ~30%.</p>
+    <h2>Jak policzyć własną lukę?</h2>
+    <p>Poniżej możesz wpisać orientacyjnie dane i obliczyć, o ile Twoja przyszła emerytura może się różnić od obecnego dochodu.</p>
+    <div class="calculator">
+        <p><strong>Mini‑kalkulator (luka w emeryturze):</strong></p>
+        <label>Obecny miesięczny dochód (zł):</label>
+        <input type="number" value="8000" min="0" id="income" oninput="calcGap()"><br><br>
+
+        <label>Planowana emerytura miesięczna (zł):</label>
+        <input type="number" value="4000" min="0" id="pension" oninput="calcGap()"><br><br>
+
+        <button class="btn" onclick="calcGap()">Oblicz lukę</button>
+        <p id="result"></p>
+    </div>
+    <button class="btn btn-gray" onclick="showSlide('slide1')">Wstecz</button>
+    <button class="btn" onclick="showSlide('slide3')">Dalej →</button>
+</div>
+
+<!-- SLIDE 2_NIE -->
+<div id="slide2_no" class="slide">
+    <h1>Do tej grupy należy ok. ⅓ Polaków…</h1>
+    <p>Ok. 19% Polaków przyznaje, że brak wystarczających środków na emeryturę jest jednym z ich największych zmartwień. W najważniejszej grupie 45–54 lat jest ich aż ~30% – bardzo dużo osób ma ten sam niepokój, co Ty.</p>
+    <p><strong>Co czeka wielu z nich?</strong><br>
+    Szacunki sugerują, że jeżeli nic się nie zmieni, aż ok. ¾ dzisiejszych osób 30–40‑latkowych może zakończyć życie z emeryturą minimalną lub bardzo niską.</p>
+    <p>Możesz porównać swój obecny dochód z planowaną emeryturą i oszacować, ile musisz budować dodatkowo.</p>
+    <div class="calculator">
+        <p><strong>Mini‑kalkulator (luka w emeryturze):</strong></p>
+        <label>Obecny miesięczny dochód (zł):</label>
+        <input type="number" value="8000" min="0" id="income2" oninput="calcGap2()"><br><br>
+
+        <label>Planowana emerytura miesięczna (zł):</label>
+        <input type="number" value="3000" min="0" id="pension2" oninput="calcGap2()"><br><br>
+
+        <button class="btn" onclick="calcGap2()">Oblicz lukę</button>
+        <p id="result2"></p>
+    </div>
+    <button class="btn btn-gray" onclick="showSlide('slide1')">Wstecz</button>
+    <button class="btn" onclick="showSlide('slide3')">Dalej →</button>
+</div>
+
+<!-- SLIDE 3 – LUKA W PROCENTACH -->
+<div id="slide3" class="slide">
+    <h1>Ile tego brakuje w procentach?</h1>
+    <p>Aby zrozumieć, jak wielka jest luka, możesz policzyć ją procentowo w stosunku do obecnego dochodu.</p>
+    <p><strong>Pytanie 2:</strong> Jak myślisz, o ile średnia luka w dochodach na emeryturze może się różnić od obecnego poziomu pensji?</p>
+    <button class="btn" onclick="showSlide('gap_30')">O około 30–50%</button>
+    <button class="btn btn-gray" onclick="showSlide('gap_50')">O więcej niż 50%</button>
+    <button class="btn btn-gray" onclick="showSlide('gap_20')">O mniej niż 20%</button>
+    <button class="btn btn-gray" onclick="showSlide('slide1')">Wstecz</button>
+</div>
+
+<!-- SLIDE 3A – 30–50% -->
+<div id="gap_30" class="slide">
+    <h1>To jest bardzo zbliżone do realnych szacunków…</h1>
+    <p>Średnia emerytura w Polsce to ok. 4200 zł brutto, podczas gdy część osób w pracy zarabia 8000–10000 zł, co daje lukę rzędu 30–50%.</p>
+    <p>Oznacza to, że wielu osób będzie musiało znacząco zmniejszyć swój styl życia lub zbudować dodatkowe źródła dochodu.</p>
+    <button class="btn btn-gray" onclick="showSlide('slide3')">Wstecz</button>
+    <button class="btn" onclick="showSlide('slide4')">Dalej →</button>
+</div>
+
+<!-- SLIDE 3B – 50%+ -->
+<div id="gap_50" class="slide">
+    <h1>Też taka luka wcale nie jest wykluczeniem…</h1>
+    <p>W wielu realnych przykładach dochód na emeryturze spada nawet o 60–70% w stosunku do ostatniej pensji, szczególnie jeśli ktoś nie inwestował nic dodatkowego.</p>
+    <p>Dla dużej części Polaków oznacza to przejście z „średniego stylu życia” do bardzo oszczędnego emerytatu.</p>
+    <button class="btn btn-gray" onclick="showSlide('slide3')">Wstecz</button>
+    <button class="btn" onclick="showSlide('slide4')">Dalej →</button>
+</div>
+
+<!-- SLIDE 3C – 20% -->
+<div id="gap_20" class="slide">
+    <h1>To optymistyczne, ale wiele osób trafia wyżej…</h1>
+    <p>Średnia emerytura w Polsce jest ok. 40–50% ostatniej pensji, a dla wielu osób różnica przekracza 50%.</p>
+    <p>Dlatego nawet przy bardzo ostrożnym planowaniu warto zawsze liczyć na większą lukę niż 20%.</p>
+    <button class="btn btn-gray" onclick="showSlide('slide3')">Wstecz</button>
+    <button class="btn" onclick="showSlide('slide4')">Dalej →</button>
+</div>
+
+<!-- SLIDE 4 – WPROWADZENIE DO ROZWIĄZANIA (Duo Benefit) -->
+<div id="slide4" class="slide">
+    <h1>Jak temu zapobiec – czy są inne rozwiązania?</h1>
+    <p>Żeby nie polegać tylko na ZUS‑owej emeryturze, warto zbudować dodatkowe źródła dochodu. Jednym z rozwiązań jest ubezpieczeniowo‑oszczędnościowy program typu <strong>Duo Benefit</strong> – łączy on:</p>
+    <ul>
+        <li>część gwarantowaną kapitału (zabezpieczenie),</li>
+        <li>inwestowanie w fundusze kapitałowe,</li>
+        <li>możliwość zabezpieczenia rodziny i nagłych sytuacji (np. kredyt hipoteczny, kredyt samochodowy).</li>
+    </ul>
+    <p>Programy takie <strong>nie są zamiennikiem giełdy ani inwestowaniem akcji</strong>, tylko systematycznym, długoterminowym sposobem na budowanie emerytury i zabezpieczenia życia rodziny.</p>
+    <button class="btn btn-gray" onclick="showSlide('gap_30')">Wstecz</button>
+    <button class="btn" onclick="showSlide('slide5')">Dalej →</button>
+</div>
+
+<!-- SLIDE 5 – ZASTOSOWANIA (np. zabezpieczenie kredytu) -->
+<div id="slide5" class="slide">
+    <h1>Duo Benefit jako zabezpieczenie kredytu</h1>
+    <p>Programy ubezpieczeniowo‑oszczędnościowe mogą być wykorzystane także jako zabezpieczenie bankowego kredytu (np. kredyt hipoteczny, samochodowy). W razie nagłej sytuacji (ciężka choroba, całkowita niezdolność do pracy) część kapitału może pokryć raty kredytu i uniknąć utraty własności.</p>
+    <p>W praktyce oznacza to, że:</p>
+    <ul>
+        <li>nie musisz polegać tylko na bankowym ubezpieczeniu na życie,</li>
+        <li>możesz łączyć emeryturę z zabezpieczeniem kredytu,</li>
+        <li>wpłacasz stałą składkę, a część idzie na gwarancję, reszta – na inwestycję.</li>
+    </ul>
+    <button class="btn btn-gray" onclick="showSlide('slide4')">Wstecz</button>
+    <button class="btn" onclick="showSlide('slide6')">Dalej →</button>
+</div>
+
+<!-- SLIDE 6 – KONTAKT -->
+<div id="slide6" class="slide">
+    <h1>Chcesz poznać swoje szacunki na jednym slajdzie?</h1>
+    <p>Po tej krótkiej prezentacji możesz:</p>
+    <ul>
+        <li>oszacować własną lukę w emeryturze (np. 30–50%),</li>
+        <li>zrozumieć, jak ubezpieczeniowo‑oszczędnościowy program typu Duo Benefit może pomóc w zabezpieczeniu kredytu i zbudowaniu dodatkowej emerytury.</li>
+    </ul>
+    <p><strong>Skontaktuj się ze mną:</strong></p>
+    <div class="contact">
+        <p><strong>Imię i nazwisko:</strong> Dariusz Gał</p>
+        <p><strong>Email:</strong> <a href="mailto:dariusz.gal@ovb.com.pl">dariusz.gal@ovb.com.pl</a> </p>
+        <p><strong>Telefon:</strong> 885-038-800 </p>
+    </div>
+        <button class="btn btn-gray" onclick="showSlide('slide5')">Wstecz</button>
+    <button class="btn" onclick="showSlide('s0')">Powrót do wyboru głównego </button>
+</div>
+<!-- ====================================================================== -->
+<!-- 3. ŚCIEŻKA B – GLOBAL DOCTORS (CAŁA, TAKA JAK WYSŁAŁEŚ) -->
+<!-- ====================================================================== -->
+
+<!-- 2. WPROWADZENIE -->
+<div id="global1" class="slide">
+    <h1>Zabezpieczenie na wypadek raka – Global Doctors</h1>
+    <p>Global Doctors to ubezpieczenie, które <strong>nie wypłaca jednorazowej sumy pieniężnej</strong>, ale organizuje leczenie za granicą w renomowanych klinikach.</p>
+    <ul>
+        <li>suma ubezpieczenia do 2 000 000 euro na całe życie,</li>
+        <li>obejmuje m.in. nowotwory złośliwe,</li>
+        <li>uczestnicy w zakresie 18–66 lat,</li>
+        <li>organizacja leczenia, lekarz koordynujący, hotel, pomoc tłumacza.</li>
+    </ul>
+    <p><strong>Pytanie 1:</strong> Czy wiesz, że co roku w Polsce na nowotwory złośliwe zapada ponad 140 tys. osób?</p>
+    <button class="btn" onclick="showSlide('global2')">Tak, to jest realne</button>
+    <button class="btn btn-gray" onclick="showSlide('global2')">Nie, nie zdawałem sobie z tego sprawy</button>
+    <button class="btn btn-gray" onclick="showSlide('s0')">Wróć</button>
+</div>
+
+<!-- 3. KOMU PASUJE -->
+<div id="global2" class="slide">
+    <h1>Komu warto zastanowić się nad Global Doctors?</h1>
+    <p><strong>Pytanie 2:</strong> Czy martwisz się, że w razie ciężkiej choroby rodzina będzie musiała „samotnie” zorganizować wyjazd na leczenie za granicę?</p>
+    <button class="btn" onclick="showSlide('global2_yes')">Tak – to jest dla mnie realne zmartwienie</button>
+    <button class="btn btn-gray" onclick="showSlide('global2_no')">Nie – liczę, że da się to zrobić „po prostu”</button>
+    <button class="btn btn-gray" onclick="showSlide('global1')">Wstecz</button>
+</div>
+
+<!-- 4. TAK – zmartwienie -->
+<div id="global2_yes" class="slide">
+    <h1>Jeśli martwisz się o organizację leczenia…</h1>
+    <p>Global Doctors robi to za Ciebie:</p>
+    <ul>
+        <li>poszukuje 3 najlepszych ośrodków na świecie, specjalizujących się w Twojej chorobie,</li>
+        <li>organizuje leczenie w renomowanym szpitalu, hotel, transport i pomoc tłumacza,</li>
+        <li>pokrywa koszty leczenia i zakwaterowania.</li>
+    </ul>
+    <p>Statystyki pokazują, że liczba zachorowań na nowotwory w Polsce rośnie, a część pacjentów szuka leczenia za granicą.</p>
+    <button class="btn btn-gray" onclick="showSlide('global2')">Wstecz</button>
+    <button class="btn" onclick="showSlide('global3')">Dalej →</button>
+</div>
+
+<!-- 5. NIE – liczę, że da się to zrobić „po prostu” -->
+<div id="global2_no" class="slide">
+    <h1>Jeśli myślisz, że da się to zrobić „po prostu”…</h1>
+    <p>Warto zrozumieć, co oznacza samodzielne zorganizowanie leczenia za granicą:</p>
+    <ul>
+        <li>szukanie odpowiedniej kliniki i lekarza,</li>
+        <li>załatwianie wiz, lekarza, hotelu, transportu,</li>
+        <li>finansowanie całości z własnej kieszeni.</li>
+    </ul>
+    <p>Global Doctors przejmuje te wszystkie obowiązki i ogranicza dla Ciebie tylko do bycia pacjentem.</p>
+    <button class="btn btn-gray" onclick="showSlide('global2')">Wstecz</button>
+    <button class="btn" onclick="showSlide('global3')">Dalej →</button>
+</div>
+
+<!-- 6. JAK TO DZIAŁA -->
+<div id="global3" class="slide">
+    <h1>Jak wygląda leczenie za granicą przez Global Doctors?</h1>
+    <p><strong>Pytanie 3:</strong> Czy wiesz, że leczenie nowotworu w klinice zagranicznej może kosztować ponad 100 000 zł?</p>
+    <button class="btn" onclick="showSlide('global3_yes')">Tak – to jest realne</button>
+    <button class="btn btn-gray" onclick="showSlide('global3_no')">Nie – wydaje mi się przesadzone</button>
+    <button class="btn btn-gray" onclick="showSlide('global2_yes')">Wstecz</button>
+</div>
+
+<!-- 7. TAK – realne koszty -->
+<div id="global3_yes" class="slide">
+    <h1>Przykładowe koszty</h1>
+    <p>Przykładowo, leczenie nowotworu w klinice zagranicznej obejmuje:</p>
+    <ul>
+        <li>operację, chemioterapię albo radioterapię,</li>
+        <li>lata rehabilitacji, leki, zakwaterowanie.</li>
+    </ul>
+    <p>W jednym z realnych przykładów ubezpieczony korzystał z leczenia w klinice zagranicznej, a koszty pokryte przez Global Doctors przekroczyły 150 000 euro.</p>
+    <button class="btn btn-gray" onclick="showSlide('global3')">Wstecz</button>
+    <button class="btn" onclick="showSlide('global_contact')">Dalej →</button>
+</div>
+
+<!-- 8. NIE – przesadzone koszty -->
+<div id="global3_no" class="slide">
+    <h1>Przykłady z praktyki</h1>
+    <p>Realne historie pokazują, że leczenie nowotworu za granicą często przekracza nawet 100 000 zł.</p>
+    <p>Pacjenci zwracają się do ubezpieczycieli z prośbą o pokrycie kosztów, bo samodzielne sfinansowanie tego jest zbyt ciężkie dla rodzin.</p>
+    <button class="btn btn-gray" onclick="showSlide('global3')">Wstecz</button>
+    <button class="btn" onclick="showSlide('global_contact')">Dalej →</button>
+</div>
+
+<!-- 9. KONTAKT TYLKO DO CIEBIE -->
+<div id="global_contact" class="slide">
+    <h1>Chcesz poznać przykładowe rozwiązanie dla Twojej rodziny?</h1>
+    <p>Możesz napisać mi mail lub zadzwonić – omówimy, czy Global Doctors jest dla Ciebie sensownym zabezpieczeniem, biorąc pod uwagę wiek, sytuację rodzinną i budżet.</p>
+    <div class="contact">
+        <p><strong>Imię i nazwisko:</strong> Dariusz Gał</p>
+        <p><strong>Email:</strong> <a href="mailto:dariusz.gal@ovb.com.pl">dariusz.gal@ovb.com.pl</a> </p>
+        <p><strong>Telefon:</strong> 885-038-800 </p>
+    </div>
+    <button class="btn btn-gray" onclick="showSlide('global3_yes')">Wstecz</button>
+    <button class="btn" onclick="showSlide('s0')">Powrót do wyboru głównego</button>
+</div>
+
+<!-- JS do wszystkich przycisków (obowiązkowy!) -->
+<script>
+    function showSlide(id) {
+        document.querySelectorAll('.slide').forEach(el => {
+            el.classList.remove('active');
+        });
+        document.getElementById(id).classList.add('active');
+    }
+
+    function calcGap() {
+        const income = parseFloat(document.getElementById('income').value) || 0;
+        const pension = parseFloat(document.getElementById('pension').value) || 0;
+        const gap = income - pension;
+        const gapPercent = income > 0 ? ((gap / income) * 100).toFixed(1) : 0;
+        document.getElementById('result').innerHTML =
+            `Luka wynosi ${gap.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} zł miesięcznie, czyli ok. <strong>${gapPercent} %</strong> Twojego obecnego dochodu.`;
+    }
+
+    function calcGap2() {
+        const income2 = parseFloat(document.getElementById('income2').value) || 0;
+        const pension2 = parseFloat(document.getElementById('pension2').value) || 0;
+        const gap2 = income2 - pension2;
+        const gapPercent2 = income2 > 0 ? ((gap2 / income2) * 100).toFixed(1) : 0;
+        document.getElementById('result2').innerHTML =
+            `Luka wynosi ${gap2.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} zł miesięcznie, czyli ok. <strong>${gapPercent2} %</strong> Twojego obecnego dochodu.`;
+    }
+</script>
+</body>
+</html>
+</script>
+</body>
+</html>
